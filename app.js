@@ -7,10 +7,14 @@ function only(id) { for (const c of ["home", "ask", "result", "sent"]) $(c).clas
 function showResult(r) {
   $("verdict").replaceChildren(el("div", r.title, r.level));
   $("reasons").replaceChildren(...r.reasons.map(t => el("li", t)));
+  // 카톡 대화면 수상한 말을 한 사람·시간을 보여 준다(이름·말은 textContent로만 넣는다).
+  $("spots").replaceChildren(...(r.spots || []).map(s => {
+    const d = el("div", null, "spot"); d.append(el("b", `${s.who} · ${s.when}`), el("span", s.text)); return d;
+  }));
   $("advice").textContent = r.advice; $("extra").classList.add("hide"); only("result");
 }
 function check() {
-  try { $("msg").textContent = ""; showResult(checkText(S, $("text").value)); } catch (e) { $("msg").textContent = e.message; }
+  try { $("msg").textContent = ""; showResult(checkChat(S, $("text").value)); } catch (e) { $("msg").textContent = e.message; }
 }
 function makeQuestions() {
   for (const [key, text] of Object.entries(S.questions)) {
@@ -34,8 +38,21 @@ async function readPhoto(file) {
     $("msg").textContent = "사진을 읽지 못했어요. 문자를 복사해 붙여 넣어 주세요.";
   } finally {
     if (worker) await worker.terminate();
-    $("photo").value = "";
+    if ($("photo")) $("photo").value = "";
   }
+}
+async function readChat(file) {
+  // 카톡 '대화 내보내기' 텍스트 파일. 폰 밖으로 보내지 않고 이 화면 안에서만 읽는다.
+  if (file.size > 20e6) { $("msg").textContent = "파일이 너무 커요. 최근 대화만 내보내 주세요."; return; }
+  $("text").value = (await file.text()).replace(/^\uFEFF/, ""); $("chat").value = ""; check();
+}
+async function takeShared() {
+  // 안드로이드 '공유하기 → HoldOn'으로 받은 것(sw.js가 잠깐 보관)을 꺼내 확인한다.
+  const c = await caches.open("holdon-share"), res = await c.match("shared"); history.replaceState(null, "", "./");
+  if (!res) return;
+  await c.delete("shared");
+  const blob = await res.blob();
+  if (blob.type.startsWith("image/")) readPhoto(blob); else { $("text").value = (await blob.text()).replace(/^\uFEFF/, ""); check(); }
 }
 function say(text) { $("extra").textContent = text; $("extra").classList.remove("hide"); }
 async function init() {
@@ -46,6 +63,9 @@ async function init() {
   $("checkBtn").onclick = check;
   $("photoBtn").onclick = () => $("photo").click();
   $("photo").onchange = () => $("photo").files[0] && readPhoto($("photo").files[0]);
+  $("chatBtn").onclick = () => $("chat").click();
+  $("chat").onchange = () => $("chat").files[0] && readChat($("chat").files[0]);
+  if (location.search.includes("shared=1") && "caches" in window) takeShared();
   $("askBtn").onclick = () => only("ask");
   $("answerBtn").onclick = () => showResult(checkAnswers(S, answers));
   $("sentBtn").onclick = () => only("sent");
