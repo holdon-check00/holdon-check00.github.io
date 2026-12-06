@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const answers = {};
 let S = null;
 function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-function only(id) { for (const c of ["home", "ask", "result", "sent", "unknown"]) $(c).classList.toggle("hide", c !== id); window.scrollTo(0, 0); }
+function only(id) { for (const c of ["home", "ask", "result", "sent", "unknown", "clicked"]) $(c).classList.toggle("hide", c !== id); window.scrollTo(0, 0); }
 function showResult(r) {
   $("verdict").replaceChildren(el("div", r.title, r.level));
   $("reasons").replaceChildren(...r.reasons.map(t => el("li", t)));
@@ -63,6 +63,9 @@ async function init() {
   $("usteps").replaceChildren(...S.unknown_deposit.steps.map(t => el("li", t)));
   $("ucaution").textContent = S.unknown_deposit.caution;
   $("unknownBtn").onclick = () => only("unknown");
+  $("csteps").replaceChildren(...S.clicked.steps.map(t => el("li", t)));
+  $("ccaution").textContent = S.clicked.caution;
+  $("clickedBtn").onclick = () => only("clicked");
   $("checkBtn").onclick = check;
   $("photoBtn").onclick = () => $("photo").click();
   $("photo").onchange = () => $("photo").files[0] && readPhoto($("photo").files[0]);

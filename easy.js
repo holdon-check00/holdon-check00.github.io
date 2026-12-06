@@ -6,7 +6,7 @@ function result(S, keys) {
 function checkText(S, text) {
   if (!text.trim()) throw new Error("문자를 붙여 넣어 주세요");
   const found = [];
-  for (const sentence of text.split(/[.!?\n]+/)) {
+  for (const sentence of text.split(/[.!?](?=\s|$)|\n+/)) {
     const skip = S.negation.some(w => sentence.includes(w)) ? S.negatable : [];
     for (const [k, s] of Object.entries(S.signs)) {
       if (!found.includes(k) && !skip.includes(k) && s.words.some(w => sentence.includes(w))) found.push(k);
@@ -20,7 +20,7 @@ function checkAnswers(S, answers) {
 // 카톡 '대화 내보내기' 파일: 한 줄씩 누가·언제·무슨 말인지 나눈다(폰·아이폰·PC 형식).
 const KAKAO = [
   /^(.{6,40}?\d{1,2}:\d{2}(?: ?[AP]M)?), (.{1,40}?) : (.*)$/,  // 2026년 12월 5일 오후 9:02, 이름 : 말  /  2026. 12. 5. 오후 9:02, 이름 : 말
-  /^\[(.{1,40}?)\] \[(.{4,12}?)\] (.*)$/,                     // [이름] [오후 9:02] 말 (PC)
+  /^\[(.{1,40}?)\] \[((?:오전|오후) \d{1,2}:\d{2})\] (.*)$/,                     // [이름] [오후 9:02] 말 (PC)
 ];
 function parseKakao(text) {
   const msgs = [];

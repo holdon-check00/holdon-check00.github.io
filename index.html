@@ -19,7 +19,7 @@ button{font:inherit;cursor:pointer}
 ul,ol{font-size:19px;padding-left:22px;margin:10px 0}li{margin-bottom:4px}.small{font-size:16px;color:#555}.msg{color:#c62828;font-size:20px}
 .spot{border-left:6px solid #c62828;background:#fff5f5;padding:8px 12px;margin:10px 0;border-radius:6px}.spot b{display:block}
 .half{font-size:22px;padding:14px 6px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.row3.two{grid-template-columns:1fr 1fr}
 .sub{font-size:16px;line-height:1.35;font-weight:bold;padding:12px 4px;border:0;border-radius:12px;background:#555;color:#fff}.redsub{background:#c62828}
 details{margin-top:12px}summary{cursor:pointer}
 .hide{display:none}a{color:#555;font-size:16px}
@@ -42,10 +42,13 @@ details{margin-top:12px}summary{cursor:pointer}
 <div class="card hide" id="result"><div id="verdict"></div><ul id="reasons"></ul><div id="spots"></div><p id="advice"></p>
 <div class="row"><button class="big" id="familyBtn">가족에게 물어보기</button><button class="big red" id="callBtn">112 신고 안내</button></div>
 <p id="extra" class="hide"></p>
-<p class="small">이 결과는 사기에서 자주 나오는 말을 찾아본 것이에요. 사기라고 확정하거나 괜찮다고 보증하지 않아요.</p>
-<button class="big gray back">처음으로</button></div>
+<div class="row3 two"><button class="sub" id="clickedBtn">링크를<br>이미 눌렀어요</button><button class="sub back">처음으로</button></div>
+<p class="small">사기에서 자주 나오는 말을 찾아본 것이라, 사기 확정이나 괜찮다는 보증은 아니에요.</p></div>
 
 <div class="card hide" id="sent"><h1>지금 바로 이렇게 하세요</h1><ol id="steps"></ol><p class="small" id="caution"></p>
+<button class="big gray back">처음으로</button></div>
+
+<div class="card hide" id="clicked"><h1>링크를 이미 눌렀다면</h1><ol id="csteps"></ol><p class="small" id="ccaution"></p>
 <button class="big gray back">처음으로</button></div>
 
 <div class="card hide" id="unknown"><h1>모르는 돈이 들어왔다면</h1><p>통장을 묶고 돈을 뜯어내는 사기(통장 묶기)일 수 있어요.</p><ol id="usteps"></ol><p class="small" id="ucaution"></p>
