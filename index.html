@@ -3,35 +3,38 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c62828"><link rel="icon" href="icon-192.png">
 <title>HoldOn · 돈 보내기 전에 확인</title>
 <style>
-body{margin:0;background:#f4f4f6;color:#111;font:22px/1.6 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
-.wrap{max-width:760px;margin:0 auto;padding:20px}
-.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 8px #0002;margin-bottom:20px}
-h1{font-size:30px;margin:0 0 14px}
-textarea{width:100%;height:140px;font:inherit;border:3px solid #6b4dff;border-radius:12px;padding:10px;box-sizing:border-box}
+body{margin:0;background:#f4f4f6;color:#111;font:20px/1.5 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:10px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0002;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 8px}
+textarea{width:100%;height:110px;margin-top:10px;font:inherit;border:3px solid #6b4dff;border-radius:12px;padding:10px;box-sizing:border-box}
 button{font:inherit;cursor:pointer}
-.big{display:block;width:100%;font-size:26px;font-weight:bold;padding:18px;border:0;border-radius:14px;margin-top:12px;color:#fff;background:#6b4dff}
+.big{display:block;width:100%;font-size:24px;font-weight:bold;padding:14px;border:0;border-radius:14px;margin-top:12px;color:#fff;background:#6b4dff}
 .gray{background:#555}.red{background:#c62828}.row{display:flex;gap:12px}.row .big{flex:1}
-.q{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding:10px 0}
-.q button{font-size:22px;padding:8px 18px;border-radius:10px;border:2px solid #333;background:#fff;margin-left:6px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #ddd;padding:6px 0;font-size:18px}
+.q button{font-size:20px;padding:6px 14px;border-radius:10px;border:2px solid #333;background:#fff;margin-left:6px}
 .q button.yes{background:#c62828;color:#fff;border-color:#c62828}.q button.no{background:#333;color:#fff}
-.stop,.caution,.none{border-radius:14px;padding:22px;font-size:30px;font-weight:bold;text-align:center}
+.stop,.caution,.none{border-radius:14px;padding:14px;font-size:26px;font-weight:bold;text-align:center}
 .stop{background:#c62828;color:#fff}.caution{background:#f9a825}.none{background:#e0e0e0}
-ul{font-size:24px}ol{font-size:24px}.small{font-size:16px;color:#555}.msg{color:#c62828;font-size:20px}
+ul,ol{font-size:19px;padding-left:22px;margin:10px 0}li{margin-bottom:4px}.small{font-size:16px;color:#555}.msg{color:#c62828;font-size:20px}
 .spot{border-left:6px solid #c62828;background:#fff5f5;padding:8px 12px;margin:10px 0;border-radius:6px}.spot b{display:block}
+.half{font-size:22px;padding:14px 6px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.sub{font-size:16px;line-height:1.35;font-weight:bold;padding:12px 4px;border:0;border-radius:12px;background:#555;color:#fff}.redsub{background:#c62828}
+details{margin-top:12px}summary{cursor:pointer}
 .hide{display:none}a{color:#555;font-size:16px}
 </style></head><body><div class="wrap">
 
-<div class="card" id="home"><h1>돈을 보내기 전에 확인해요</h1>
-<button class="big" id="photoBtn">문자 사진으로 넣기</button><input type="file" id="photo" accept="image/*" class="hide">
-<button class="big" id="chatBtn">카톡 대화 파일 넣기</button><input type="file" id="chat" accept=".txt,text/plain" class="hide">
-<p class="small">또는 아래에 글자를 붙여 넣으세요. 통화 녹음을 글자로 바꾼 내용도 됩니다.</p>
-<textarea id="text" placeholder="받은 문자나 통화 내용을 여기에 붙여 넣으세요"></textarea>
+<div class="card" id="home"><h1>돈 보내기 전에 확인</h1>
+<div class="row"><button class="big half" id="photoBtn">문자 사진</button><button class="big half" id="chatBtn">카톡 파일</button></div>
+<input type="file" id="photo" accept="image/*" class="hide"><input type="file" id="chat" accept=".txt,text/plain" class="hide">
+<textarea id="text" placeholder="받은 문자나 통화 내용을 붙여 넣으세요"></textarea>
 <div class="msg" id="msg"></div>
 <button class="big" id="checkBtn">확인하기</button>
-<button class="big gray" id="askBtn">문자가 없어요 (전화로 들었어요)</button>
-<button class="big red" id="sentBtn">이미 돈을 보냈어요</button>
-<button class="big gray" id="unknownBtn">모르는 돈이 들어왔어요</button>
+<div class="row3"><button class="sub" id="askBtn">문자 없이<br>전화로 들었어요</button><button class="sub redsub" id="sentBtn">이미<br>돈을 보냈어요</button><button class="sub" id="unknownBtn">모르는 돈이<br>들어왔어요</button></div>
+<details class="small"><summary>통화 녹음 넣는 법(갤럭시)</summary>전화 앱 → 최근 기록 → 녹음한 통화 → '텍스트 변환' → 글자를 길게 눌러 복사 → 위 칸에 붙여넣기. 메뉴 이름은 기종마다 조금 다를 수 있어요.</details>
 </div>
+
 
 <div class="card hide" id="ask"><h1>전화에서 이런 말을 들었나요?</h1><div id="qs"></div>
 <button class="big" id="answerBtn">결과 보기</button><button class="big gray back">처음으로</button></div>
@@ -48,7 +51,7 @@ ul{font-size:24px}ol{font-size:24px}.small{font-size:16px;color:#555}.msg{color:
 <div class="card hide" id="unknown"><h1>모르는 돈이 들어왔다면</h1><p>통장을 묶고 돈을 뜯어내는 사기(통장 묶기)일 수 있어요.</p><ol id="usteps"></ol><p class="small" id="ucaution"></p>
 <button class="big gray back">처음으로</button></div>
 
-<div class="card small"><b>통화 녹음을 글자로 바꾸는 법(갤럭시)</b><br>전화 앱 → 최근 기록 → 녹음한 통화 → '텍스트 변환' → 글자를 길게 눌러 복사 → 위 칸에 붙여넣기. 메뉴 이름은 기종마다 조금 다를 수 있어요.</div>
+
 
 <p style="text-align:center" id="detail" class="hide"><a href="/detail">자세히 보기(보호자용): 전세 계약서와 통화·문자 대조</a></p>
 </div>

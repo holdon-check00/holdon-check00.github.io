@@ -1,7 +1,7 @@
 // HoldOn 쉬운 판정 (폰·PC 화면 공용). 파이썬 easy.py와 같은 규칙: tests/test_easy_js.py가 결과를 대조한다.
 function result(S, keys) {
   const level = keys.length >= 2 ? "stop" : keys.length ? "caution" : "none";
-  return {level, title: S.levels[level].title, advice: [S.levels[level].advice, ...new Set(keys.filter(k => S.signs[k].tip).map(k => S.signs[k].tip))].join(" "), reasons: keys.map(k => S.signs[k].reason).slice(0, 3)};
+  return {level, title: S.levels[level].title, advice: [S.levels[level].advice, ...keys.filter(k => S.signs[k].tip).map(k => S.signs[k].tip).slice(0, 1)].join(" "), reasons: keys.map(k => S.signs[k].reason).slice(0, 3)};
 }
 function checkText(S, text) {
   if (!text.trim()) throw new Error("문자를 붙여 넣어 주세요");
@@ -47,6 +47,6 @@ function checkChat(S, text) {
   const keys = Object.keys(S.signs).filter(k => found.some(t => t.r.reasons.includes(S.signs[k].reason)));
   const top = found.length ? found[0].r.level : "none";
   return {...result(S, top === "stop" ? keys : top === "caution" ? keys.slice(0, 1) : []),
-    spots: found.slice(0, 3).map(t => ({who: t.who, when: t.when, text: t.text.slice(0, 120), reasons: t.r.reasons}))};
+    spots: found.slice(0, 3).map(t => ({who: t.who, when: t.when, text: t.text.slice(0, 60), reasons: t.r.reasons}))};
 }
 if (typeof module !== "undefined") module.exports = {checkText, checkAnswers, checkChat};
